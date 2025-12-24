@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="categories.title">Détails Catégorie - BlindBuy</title>
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/crud.css">
+    <link rel="stylesheet" href="../assets/css/responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="navbar-left">
+            <i class="fas fa-bars sidebar-toggle"></i>
+            <a href="../dashboard.html" class="logo d-flex align-items-center gap-2" style="text-decoration: none; margin-left: 15px;">
+                <img src="../assets/images/brand/logo/logo-icon.svg" alt="BlindBuy" style="width: 28px; height: 28px;">
+                <span class="fw-bold fs-4 site-logo-text" data-i18n="app.name">BlindBuy</span>
+            </a>
+        </div>
+        <div class="navbar-right">
+            <div class="language-selector">
+                <select id="languageSelect">
+                    <option value="fr">Français</option>
+                    <option value="en">English</option>
+                    <option value="ar">العربية</option>
+                </select>
+            </div>
+            <div class="user-info" id="userInfoSection" style="display: none;">
+                <i class="fas fa-user-circle"></i>
+                <span id="userName"></span>
+            </div>
+            <button class="btn btn-primary btn-sm" id="loginBtn" style="display: none;" onclick="window.location.href='../login.html'" data-i18n="auth.login">Se connecter</button>
+            <button class="btn btn-danger btn-sm" id="logoutBtn" style="display: none;" data-i18n="nav.logout">Déconnexion</button>
+        </div>
+    </nav>
+
+    <aside class="sidebar" id="sidebar">
+        <ul class="sidebar-menu">
+            <li><a href="../dashboard.html"><i class="fas fa-chart-line"></i> <span data-i18n="nav.dashboard">Dashboard</span></a></li>
+            <li><a href="products.html"><i class="fas fa-box"></i> <span data-i18n="nav.products">Produits</span></a></li>
+            <li><a href="orders.html"><i class="fas fa-shopping-bag"></i> <span data-i18n="nav.orders">Commandes</span></a></li>
+            <li><a href="customers.html"><i class="fas fa-users"></i> <span data-i18n="nav.customers">Clients</span></a></li>
+            <li><a href="categories.html" class="active"><i class="fas fa-tags"></i> <span data-i18n="nav.categories">Catégories</span></a></li>
+            <li><a href="reviews.html"><i class="fas fa-star"></i> <span data-i18n="nav.reviews">Avis</span></a></li>
+        </ul>
+    </aside>
+
+    <main class="main-content">
+        <div class="page-header">
+            <h1 data-i18n="crud.details">Détails de la catégorie</h1>
+            <div>
+                <button class="btn btn-primary" onclick="exportToPDF('categoryDetails', 'Categorie')">
+                    <i class="fas fa-file-pdf"></i>
+                    <span data-i18n="crud.exportPDF">Exporter PDF</span>
+                </button>
+                <button class="btn btn-secondary" onclick="window.location.href='categories.html'">
+                    <i class="fas fa-arrow-left"></i>
+                    <span data-i18n="crud.list">Retour</span>
+                </button>
+            </div>
+        </div>
+
+        <div class="details-container" id="categoryDetails">
+            <div id="categoryContent"></div>
+        </div>
+    </main>
+
+    <script src="../assets/js/config.js"></script>
+    <script src="../assets/js/i18n.js"></script>
+    <script src="../assets/js/auth.js"></script>
+    <script src="../assets/js/utils.js"></script>
+    <script src="../assets/js/services/api.js"></script>
+    <script src="../assets/js/services/export.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            if (!isAuthenticated()) {
+                redirectToLogin();
+                return;
+            }
+
+            // Initialiser le sidebar toggle
+            const sidebarToggle = document.querySelector('.sidebar-toggle');
+            const sidebar = document.getElementById('sidebar');
+            if (sidebarToggle && sidebar) {
+                sidebarToggle.addEventListener('click', function() {
+                    if (window.innerWidth > 990) {
+                        sidebar.classList.toggle('hidden');
+                    } else {
+                        sidebar.classList.toggle('show');
+                    }
+                });
+            }
+
+            const urlParams = new URLSearchParams(window.location.search);
+            const categoryId = urlParams.get('id');
+            
+            if (!categoryId) {
+                window.location.href = 'categories.html';
+                return;
+            }
+
+            const category = getDataById('categories', categoryId);
+            if (!category) {
+                window.location.href = 'categories.html';
+                return;
+            }
+
+            const content = document.getElementById('categoryContent');
+            content.innerHTML = `
+                <div class="details-header">
+                    <h2>${category.name}</h2>
+                    <span class="badge ${category.status === 'active' ? 'badge-success' : 'badge-danger'}">
+                        ${category.status === 'active' ? t('status.active') : t('status.inactive')}
+                    </span>
+                </div>
+                <div class="details-grid">
+                    <div class="details-item">
+                        <label>${t('categories.name')}</label>
+                        <div class="value">${category.name}</div>
+                    </div>
+                    <div class="details-item">
+                        <label>${t('categories.description')}</label>
+                        <div class="value">${category.description || '-'}</div>
+                    </div>
+                    <div class="details-item">
+                        <label>${t('categories.status')}</label>
+                        <div class="value">
+                            <span class="badge ${category.status === 'active' ? 'badge-success' : 'badge-danger'}">
+                                ${category.status === 'active' ? t('status.active') : t('status.inactive')}
+                            </span>
+                        </div>
+                    </div>
+                </div>
+                ${category.image ? `<div style="text-align: center; margin-top: 20px;"><img src="${category.image}" alt="${category.name}" style="max-width: 300px; border-radius: 8px;"></div>` : ''}
+            `;
+        });
+
+        window.exportToPDF = function(elementId, filename) {
+            exportToPDF(elementId, filename);
+        };
+    </script>
+</body>
+</html>
+

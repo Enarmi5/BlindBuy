@@ -1,0 +1,160 @@
+{
+  "app": {
+    "name": "BlindBuy"
+  },
+  "auth": {
+    "title": "Connexion - BlindBuy",
+    "welcome": "Bienvenue",
+    "subtitle": "Connectez-vous à votre compte",
+    "email": "Email",
+    "emailPlaceholder": "admin@app.com",
+    "password": "Mot de passe",
+    "passwordPlaceholder": "••••••••",
+    "login": "Se connecter",
+    "demoAccounts": "Comptes de démonstration :",
+    "invalidCredentials": "Email ou mot de passe incorrect",
+    "loginError": "Erreur de connexion",
+    "loginSuccess": "Connexion réussie !",
+    "logoutConfirm": "Êtes-vous sûr de vouloir vous déconnecter ?",
+    "logoutTitle": "Déconnexion",
+    "logoutSuccess": "Déconnexion réussie",
+    "goodbye": "À bientôt"
+  },
+  "nav": {
+    "dashboard": "Dashboard",
+    "products": "Produits",
+    "orders": "Commandes",
+    "customers": "Clients",
+    "categories": "Catégories",
+    "reviews": "Avis",
+    "logout": "Déconnexion"
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "refresh": "Actualiser"
+  },
+  "kpi": {
+    "totalSales": "Total des ventes",
+    "totalOrders": "Total des commandes",
+    "totalCustomers": "Total des clients",
+    "totalProducts": "Produits en stock",
+    "monthlyRevenue": "Revenus du mois",
+    "avgRating": "Note moyenne"
+  },
+  "chart": {
+    "categories": "Répartition par catégories",
+    "orderStatus": "Statut des commandes",
+    "monthlySales": "Ventes par mois",
+    "ordersEvolution": "Évolution des commandes",
+    "revenueEvolution": "Évolution des revenus"
+  },
+  "filter": {
+    "all": "Tout",
+    "today": "Aujourd'hui",
+    "week": "Cette semaine",
+    "month": "Ce mois",
+    "year": "Cette année",
+    "allCategories": "Toutes les catégories"
+  },
+  "status": {
+    "active": "Actif",
+    "inactive": "Inactif",
+    "pending": "En attente",
+    "processing": "En cours",
+    "completed": "Livrée",
+    "cancelled": "Annulée",
+    "approved": "Approuvé",
+    "rejected": "Rejeté"
+  },
+  "crud": {
+    "list": "Liste",
+    "create": "Créer",
+    "edit": "Modifier",
+    "delete": "Supprimer",
+    "view": "Voir",
+    "details": "Détails",
+    "save": "Enregistrer",
+    "cancel": "Annuler",
+    "search": "Rechercher",
+    "export": "Exporter",
+    "exportCSV": "Exporter en CSV",
+    "exportPDF": "Exporter en PDF",
+    "actions": "Actions",
+    "noData": "Aucune donnée disponible",
+    "itemsPerPage": "Éléments par page",
+    "showing": "Affichage de",
+    "to": "à",
+    "of": "sur",
+    "results": "résultats",
+    "deleteConfirm": "Êtes-vous sûr de vouloir supprimer cet élément ?",
+    "deleteSuccess": "Élément supprimé avec succès",
+    "saveSuccess": "Élément enregistré avec succès",
+    "error": "Une erreur est survenue"
+  },
+  "products": {
+    "title": "Produits",
+    "name": "Nom",
+    "description": "Description",
+    "price": "Prix",
+    "category": "Catégorie",
+    "stock": "Stock",
+    "image": "Image",
+    "status": "Statut",
+    "active": "Actif",
+    "inactive": "Inactif"
+  },
+  "orders": {
+    "title": "Commandes",
+    "orderNumber": "N° Commande",
+    "date": "Date",
+    "customer": "Client",
+    "status": "Statut",
+    "total": "Total",
+    "pending": "En attente",
+    "processing": "En cours",
+    "completed": "Livrée",
+    "cancelled": "Annulée"
+  },
+  "customers": {
+    "title": "Clients",
+    "firstName": "Prénom",
+    "lastName": "Nom",
+    "email": "Email",
+    "phone": "Téléphone",
+    "address": "Adresse",
+    "registrationDate": "Date d'inscription",
+    "status": "Statut"
+  },
+  "categories": {
+    "title": "Catégories",
+    "name": "Nom",
+    "description": "Description",
+    "image": "Image",
+    "status": "Statut"
+  },
+  "reviews": {
+    "title": "Avis",
+    "product": "Produit",
+    "customer": "Client",
+    "rating": "Note",
+    "comment": "Commentaire",
+    "date": "Date",
+    "status": "Statut",
+    "approved": "Approuvé",
+    "pending": "En attente",
+    "rejected": "Rejeté"
+  },
+  "validation": {
+    "required": "Ce champ est obligatoire",
+    "emailRequired": "L'email est obligatoire",
+    "emailInvalid": "L'email n'est pas valide",
+    "passwordRequired": "Le mot de passe est obligatoire",
+    "passwordMinLength": "Le mot de passe doit contenir au moins 6 caractères",
+    "nameRequired": "Le nom est obligatoire",
+    "priceRequired": "Le prix est obligatoire",
+    "priceInvalid": "Le prix doit être un nombre valide",
+    "stockRequired": "Le stock est obligatoire",
+    "stockInvalid": "Le stock doit être un nombre entier"
+  }
+}
+

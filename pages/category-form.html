@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="categories.title">Formulaire Catégorie - BlindBuy</title>
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/crud.css">
+    <link rel="stylesheet" href="../assets/css/responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="navbar-left">
+            <i class="fas fa-bars sidebar-toggle"></i>
+            <a href="../dashboard.html" class="logo d-flex align-items-center gap-2" style="text-decoration: none; margin-left: 15px;">
+                <img src="../assets/images/brand/logo/logo-icon.svg" alt="BlindBuy" style="width: 28px; height: 28px;">
+                <span class="fw-bold fs-4 site-logo-text" data-i18n="app.name">BlindBuy</span>
+            </a>
+        </div>
+        <div class="navbar-right">
+            <div class="language-selector">
+                <select id="languageSelect">
+                    <option value="fr">Français</option>
+                    <option value="en">English</option>
+                    <option value="ar">العربية</option>
+                </select>
+            </div>
+            <div class="user-info" id="userInfoSection" style="display: none;">
+                <i class="fas fa-user-circle"></i>
+                <span id="userName"></span>
+            </div>
+            <button class="btn btn-primary btn-sm" id="loginBtn" style="display: none;" onclick="window.location.href='../login.html'" data-i18n="auth.login">Se connecter</button>
+            <button class="btn btn-danger btn-sm" id="logoutBtn" style="display: none;" data-i18n="nav.logout">Déconnexion</button>
+        </div>
+    </nav>
+
+    <aside class="sidebar" id="sidebar">
+        <ul class="sidebar-menu">
+            <li><a href="../dashboard.html"><i class="fas fa-chart-line"></i> <span data-i18n="nav.dashboard">Dashboard</span></a></li>
+            <li><a href="products.html"><i class="fas fa-box"></i> <span data-i18n="nav.products">Produits</span></a></li>
+            <li><a href="orders.html"><i class="fas fa-shopping-bag"></i> <span data-i18n="nav.orders">Commandes</span></a></li>
+            <li><a href="customers.html"><i class="fas fa-users"></i> <span data-i18n="nav.customers">Clients</span></a></li>
+            <li><a href="categories.html" class="active"><i class="fas fa-tags"></i> <span data-i18n="nav.categories">Catégories</span></a></li>
+            <li><a href="reviews.html"><i class="fas fa-star"></i> <span data-i18n="nav.reviews">Avis</span></a></li>
+        </ul>
+    </aside>
+
+    <main class="main-content">
+        <div class="page-header">
+            <h1 id="formTitle" data-i18n="crud.create">Créer une catégorie</h1>
+        </div>
+
+        <div class="form-container">
+            <form id="categoryForm">
+                <div class="form-group">
+                    <label for="name" data-i18n="categories.name">Nom *</label>
+                    <input type="text" id="name" name="name" required>
+                    <span class="error-message" id="nameError"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="description" data-i18n="categories.description">Description</label>
+                    <textarea id="description" name="description" rows="4"></textarea>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="image" data-i18n="categories.image">Image (URL)</label>
+                        <input type="url" id="image" name="image" placeholder="https://...">
+                    </div>
+                    <div class="form-group">
+                        <label for="status" data-i18n="categories.status">Statut *</label>
+                        <select id="status" name="status" required>
+                            <option value="active" data-i18n="status.active">Actif</option>
+                            <option value="inactive" data-i18n="status.inactive">Inactif</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" onclick="window.location.href='categories.html'">
+                        <i class="fas fa-times"></i>
+                        <span data-i18n="crud.cancel">Annuler</span>
+                    </button>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-save"></i>
+                        <span data-i18n="crud.save">Enregistrer</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <script src="../assets/js/config.js"></script>
+    <script src="../assets/js/i18n.js"></script>
+    <script src="../assets/js/auth.js"></script>
+    <script src="../assets/js/utils.js"></script>
+    <script src="../assets/js/services/api.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            if (!isAuthenticated()) {
+                redirectToLogin();
+                return;
+            }
+            
+            // Vérifier si l'utilisateur est admin
+            if (!isAdmin()) {
+                showNotification('Vous n\'avez pas les droits pour accéder à cette page', 'error');
+                setTimeout(() => {
+                    window.location.href = 'categories.html';
+                }, 1500);
+                return;
+            }
+
+            // Initialiser le sidebar toggle
+            const sidebarToggle = document.querySelector('.sidebar-toggle');
+            const sidebar = document.getElementById('sidebar');
+            if (sidebarToggle && sidebar) {
+                sidebarToggle.addEventListener('click', function() {
+                    if (window.innerWidth > 990) {
+                        sidebar.classList.toggle('hidden');
+                    } else {
+                        sidebar.classList.toggle('show');
+                    }
+                });
+            }
+
+            const form = document.getElementById('categoryForm');
+            const urlParams = new URLSearchParams(window.location.search);
+            const categoryId = urlParams.get('id');
+            const isEdit = !!categoryId;
+
+            if (isEdit) {
+                const category = getDataById('categories', categoryId);
+                if (category) {
+                    document.getElementById('name').value = category.name;
+                    document.getElementById('description').value = category.description || '';
+                    document.getElementById('image').value = category.image || '';
+                    document.getElementById('status').value = category.status || 'active';
+                    document.getElementById('formTitle').textContent = 'Modifier la catégorie';
+                }
+            }
+
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const formData = {
+                    name: document.getElementById('name').value.trim(),
+                    description: document.getElementById('description').value.trim(),
+                    image: document.getElementById('image').value.trim() || 'https://via.placeholder.com/300',
+                    status: document.getElementById('status').value
+                };
+
+                if (!formData.name) {
+                    showNotification(t('validation.nameRequired'), 'error');
+                    return;
+                }
+
+                if (isEdit) {
+                    updateData('categories', categoryId, formData);
+                } else {
+                    createData('categories', formData);
+                }
+
+                showNotification(t('crud.saveSuccess'), 'success');
+                setTimeout(() => {
+                    window.location.href = 'categories.html';
+                }, 1000);
+            });
+        });
+    </script>
+</body>
+</html>
+

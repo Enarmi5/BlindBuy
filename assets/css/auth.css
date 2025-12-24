@@ -1,0 +1,81 @@
+/* Styles pour la page d'authentification */
+
+.auth-page {
+    background: var(--bg-color);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+}
+
+.auth-container {
+    width: 100%;
+    max-width: 450px;
+}
+
+.auth-card {
+    background-color: var(--bg-white);
+    border-radius: var(--border-radius-xl);
+    padding: 2.5rem;
+    box-shadow: var(--card-shadow-lg);
+    border: 1px solid var(--border-color);
+}
+
+.auth-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.auth-header i {
+    font-size: 48px;
+    color: var(--primary-color);
+    margin-bottom: 15px;
+}
+
+.auth-header h1 {
+    font-size: 2rem;
+    font-weight: 600;
+    color: var(--text-color);
+    margin-bottom: 0.5rem;
+    line-height: 1.25;
+}
+
+.auth-header p {
+    color: var(--text-secondary);
+    font-size: 0.875rem;
+    margin-bottom: 0;
+}
+
+.auth-form {
+    margin-top: 30px;
+}
+
+.auth-info {
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border-color);
+    font-size: 12px;
+    color: var(--secondary-color);
+}
+
+.auth-info p {
+    margin-bottom: 10px;
+    font-weight: 500;
+}
+
+.auth-info ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+.auth-info li {
+    margin: 5px 0;
+    padding: 5px 0;
+}
+
+/* RTL Support for Auth */
+[dir="rtl"] .auth-info ul {
+    padding-right: 0;
+}
+

@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="products.title">Formulaire Produit - BlindBuy</title>
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/crud.css">
+    <link rel="stylesheet" href="../assets/css/responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="navbar-left">
+            <i class="fas fa-bars sidebar-toggle"></i>
+            <a href="../dashboard.html" class="logo d-flex align-items-center gap-2" style="text-decoration: none; margin-left: 15px;">
+                <img src="../assets/images/brand/logo/logo-icon.svg" alt="BlindBuy" style="width: 28px; height: 28px;">
+                <span class="fw-bold fs-4 site-logo-text" data-i18n="app.name">BlindBuy</span>
+            </a>
+        </div>
+        <div class="navbar-right">
+            <div class="language-selector">
+                <select id="languageSelect">
+                    <option value="fr">Français</option>
+                    <option value="en">English</option>
+                    <option value="ar">العربية</option>
+                </select>
+            </div>
+            <div class="user-info" id="userInfoSection" style="display: none;">
+                <i class="fas fa-user-circle"></i>
+                <span id="userName"></span>
+            </div>
+            <button class="btn btn-primary btn-sm" id="loginBtn" style="display: none;" onclick="window.location.href='../login.html'" data-i18n="auth.login">Se connecter</button>
+            <button class="btn btn-danger btn-sm" id="logoutBtn" style="display: none;" data-i18n="nav.logout">Déconnexion</button>
+        </div>
+    </nav>
+
+    <aside class="sidebar" id="sidebar">
+        <ul class="sidebar-menu">
+            <li><a href="../dashboard.html"><i class="fas fa-chart-line"></i> <span data-i18n="nav.dashboard">Dashboard</span></a></li>
+            <li><a href="products.html" class="active"><i class="fas fa-box"></i> <span data-i18n="nav.products">Produits</span></a></li>
+            <li><a href="orders.html"><i class="fas fa-shopping-bag"></i> <span data-i18n="nav.orders">Commandes</span></a></li>
+            <li><a href="customers.html"><i class="fas fa-users"></i> <span data-i18n="nav.customers">Clients</span></a></li>
+            <li><a href="categories.html"><i class="fas fa-tags"></i> <span data-i18n="nav.categories">Catégories</span></a></li>
+            <li><a href="reviews.html"><i class="fas fa-star"></i> <span data-i18n="nav.reviews">Avis</span></a></li>
+        </ul>
+    </aside>
+
+    <main class="main-content">
+        <div class="page-header">
+            <h1 id="formTitle" data-i18n="crud.create">Créer un produit</h1>
+        </div>
+
+        <div class="form-container">
+            <form id="productForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="name" data-i18n="products.name">Nom *</label>
+                        <input type="text" id="name" name="name" required>
+                        <span class="error-message" id="nameError"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="price" data-i18n="products.price">Prix *</label>
+                        <input type="number" id="price" name="price" step="0.01" min="0" required>
+                        <span class="error-message" id="priceError"></span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="description" data-i18n="products.description">Description</label>
+                    <textarea id="description" name="description" rows="4"></textarea>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="category" data-i18n="products.category">Catégorie *</label>
+                        <select id="category" name="category" required>
+                            <option value="">Sélectionner une catégorie</option>
+                        </select>
+                        <span class="error-message" id="categoryError"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="stock" data-i18n="products.stock">Stock *</label>
+                        <input type="number" id="stock" name="stock" min="0" required>
+                        <span class="error-message" id="stockError"></span>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="image" data-i18n="products.image">Image (URL)</label>
+                        <input type="url" id="image" name="image" placeholder="https://...">
+                    </div>
+                    <div class="form-group">
+                        <label for="status" data-i18n="products.status">Statut *</label>
+                        <select id="status" name="status" required>
+                            <option value="active" data-i18n="status.active">Actif</option>
+                            <option value="inactive" data-i18n="status.inactive">Inactif</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" onclick="window.location.href='products.html'">
+                        <i class="fas fa-times"></i>
+                        <span data-i18n="crud.cancel">Annuler</span>
+                    </button>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-save"></i>
+                        <span data-i18n="crud.save">Enregistrer</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <script src="../assets/js/config.js"></script>
+    <script src="../assets/js/i18n.js"></script>
+    <script src="../assets/js/auth.js"></script>
+    <script src="../assets/js/utils.js"></script>
+    <script src="../assets/js/services/api.js"></script>
+    <script src="../assets/js/services/validation.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            if (!isAuthenticated()) {
+                redirectToLogin();
+                return;
+            }
+            
+            // Vérifier si l'utilisateur est admin
+            if (!isAdmin()) {
+                showNotification('Vous n\'avez pas les droits pour accéder à cette page', 'error');
+                setTimeout(() => {
+                    window.location.href = 'products.html';
+                }, 1500);
+                return;
+            }
+
+            // Initialiser le sidebar toggle
+            const sidebarToggle = document.querySelector('.sidebar-toggle');
+            const sidebar = document.getElementById('sidebar');
+            if (sidebarToggle && sidebar) {
+                sidebarToggle.addEventListener('click', function() {
+                    if (window.innerWidth > 990) {
+                        sidebar.classList.toggle('hidden');
+                    } else {
+                        sidebar.classList.toggle('show');
+                    }
+                });
+            }
+
+            const form = document.getElementById('productForm');
+            const urlParams = new URLSearchParams(window.location.search);
+            const productId = urlParams.get('id');
+            const isEdit = !!productId;
+
+            // Remplir les catégories
+            const categories = getAllData('categories');
+            const categorySelect = document.getElementById('category');
+            categories.forEach(cat => {
+                const option = document.createElement('option');
+                option.value = cat.id;
+                option.textContent = cat.name;
+                categorySelect.appendChild(option);
+            });
+
+            // Charger les données si édition
+            if (isEdit) {
+                const product = getDataById('products', productId);
+                if (product) {
+                    document.getElementById('name').value = product.name;
+                    document.getElementById('description').value = product.description || '';
+                    document.getElementById('price').value = product.price;
+                    document.getElementById('category').value = product.category;
+                    document.getElementById('stock').value = product.stock;
+                    document.getElementById('image').value = product.image || '';
+                    document.getElementById('status').value = product.status;
+                    document.getElementById('formTitle').textContent = 'Modifier Le produit';
+                }
+            }
+
+            // Gérer la soumission
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const formData = {
+                    name: document.getElementById('name').value.trim(),
+                    description: document.getElementById('description').value.trim(),
+                    price: parseFloat(document.getElementById('price').value),
+                    category: document.getElementById('category').value,
+                    stock: parseInt(document.getElementById('stock').value),
+                    image: document.getElementById('image').value.trim() || 'https://via.placeholder.com/300',
+                    status: document.getElementById('status').value
+                };
+
+                // Validation
+                if (!formData.name) {
+                    showNotification(t('validation.nameRequired'), 'error');
+                    return;
+                }
+                if (!formData.price || formData.price < 0) {
+                    showNotification(t('validation.priceInvalid'), 'error');
+                    return;
+                }
+                if (!formData.category) {
+                    showNotification(t('validation.required'), 'error');
+                    return;
+                }
+                if (formData.stock < 0) {
+                    showNotification(t('validation.stockInvalid'), 'error');
+                    return;
+                }
+
+                // Sauvegarder
+                if (isEdit) {
+                    updateData('products', productId, formData);
+                } else {
+                    createData('products', formData);
+                }
+
+                showNotification(t('crud.saveSuccess'), 'success');
+                setTimeout(() => {
+                    window.location.href = 'products.html';
+                }, 1000);
+            });
+        });
+    </script>
+</body>
+</html>
+

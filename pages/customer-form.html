@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="customers.title">Formulaire Client - BlindBuy</title>
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/crud.css">
+    <link rel="stylesheet" href="../assets/css/responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="navbar-left">
+            <i class="fas fa-bars sidebar-toggle"></i>
+            <a href="../dashboard.html" class="logo d-flex align-items-center gap-2" style="text-decoration: none; margin-left: 15px;">
+                <img src="../assets/images/brand/logo/logo-icon.svg" alt="BlindBuy" style="width: 28px; height: 28px;">
+                <span class="fw-bold fs-4 site-logo-text" data-i18n="app.name">BlindBuy</span>
+            </a>
+        </div>
+        <div class="navbar-right">
+            <div class="language-selector">
+                <select id="languageSelect">
+                    <option value="fr">Français</option>
+                    <option value="en">English</option>
+                    <option value="ar">العربية</option>
+                </select>
+            </div>
+            <div class="user-info" id="userInfoSection" style="display: none;">
+                <i class="fas fa-user-circle"></i>
+                <span id="userName"></span>
+            </div>
+            <button class="btn btn-primary btn-sm" id="loginBtn" style="display: none;" onclick="window.location.href='../login.html'" data-i18n="auth.login">Se connecter</button>
+            <button class="btn btn-danger btn-sm" id="logoutBtn" style="display: none;" data-i18n="nav.logout">Déconnexion</button>
+        </div>
+    </nav>
+
+    <aside class="sidebar" id="sidebar">
+        <ul class="sidebar-menu">
+            <li><a href="../dashboard.html"><i class="fas fa-chart-line"></i> <span data-i18n="nav.dashboard">Dashboard</span></a></li>
+            <li><a href="products.html"><i class="fas fa-box"></i> <span data-i18n="nav.products">Produits</span></a></li>
+            <li><a href="orders.html"><i class="fas fa-shopping-bag"></i> <span data-i18n="nav.orders">Commandes</span></a></li>
+            <li><a href="customers.html" class="active"><i class="fas fa-users"></i> <span data-i18n="nav.customers">Clients</span></a></li>
+            <li><a href="categories.html"><i class="fas fa-tags"></i> <span data-i18n="nav.categories">Catégories</span></a></li>
+            <li><a href="reviews.html"><i class="fas fa-star"></i> <span data-i18n="nav.reviews">Avis</span></a></li>
+        </ul>
+    </aside>
+
+    <main class="main-content">
+        <div class="page-header">
+            <h1 id="formTitle" data-i18n="crud.create">Créer un client</h1>
+        </div>
+
+        <div class="form-container">
+            <form id="customerForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="firstName" data-i18n="customers.firstName">Prénom *</label>
+                        <input type="text" id="firstName" name="firstName" required>
+                        <span class="error-message" id="firstNameError"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="lastName" data-i18n="customers.lastName">Nom *</label>
+                        <input type="text" id="lastName" name="lastName" required>
+                        <span class="error-message" id="lastNameError"></span>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="email" data-i18n="customers.email">Email *</label>
+                        <input type="email" id="email" name="email" required>
+                        <span class="error-message" id="emailError"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone" data-i18n="customers.phone">Téléphone</label>
+                        <input type="tel" id="phone" name="phone">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="address" data-i18n="customers.address">Adresse</label>
+                    <textarea id="address" name="address" rows="3"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="status" data-i18n="customers.status">Statut *</label>
+                    <select id="status" name="status" required>
+                        <option value="active" data-i18n="status.active">Actif</option>
+                        <option value="inactive" data-i18n="status.inactive">Inactif</option>
+                    </select>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" onclick="window.location.href='customers.html'">
+                        <i class="fas fa-times"></i>
+                        <span data-i18n="crud.cancel">Annuler</span>
+                    </button>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-save"></i>
+                        <span data-i18n="crud.save">Enregistrer</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <script src="../assets/js/config.js"></script>
+    <script src="../assets/js/i18n.js"></script>
+    <script src="../assets/js/auth.js"></script>
+    <script src="../assets/js/utils.js"></script>
+    <script src="../assets/js/services/api.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            if (!isAuthenticated()) {
+                redirectToLogin();
+                return;
+            }
+            
+            // Vérifier si l'utilisateur est admin
+            if (!isAdmin()) {
+                showNotification('Vous n\'avez pas les droits pour accéder à cette page', 'error');
+                setTimeout(() => {
+                    window.location.href = 'customers.html';
+                }, 1500);
+                return;
+            }
+
+            // Initialiser le sidebar toggle
+            const sidebarToggle = document.querySelector('.sidebar-toggle');
+            const sidebar = document.getElementById('sidebar');
+            if (sidebarToggle && sidebar) {
+                sidebarToggle.addEventListener('click', function() {
+                    if (window.innerWidth > 990) {
+                        sidebar.classList.toggle('hidden');
+                    } else {
+                        sidebar.classList.toggle('show');
+                    }
+                });
+            }
+
+            const form = document.getElementById('customerForm');
+            const urlParams = new URLSearchParams(window.location.search);
+            const customerId = urlParams.get('id');
+            const isEdit = !!customerId;
+
+            if (isEdit) {
+                const customer = getDataById('customers', customerId);
+                if (customer) {
+                    document.getElementById('firstName').value = customer.firstName;
+                    document.getElementById('lastName').value = customer.lastName;
+                    document.getElementById('email').value = customer.email;
+                    document.getElementById('phone').value = customer.phone || '';
+                    document.getElementById('address').value = customer.address || '';
+                    document.getElementById('status').value = customer.status || 'active';
+                    document.getElementById('formTitle').textContent = 'Modifier le client';
+                }
+            }
+
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const formData = {
+                    firstName: document.getElementById('firstName').value.trim(),
+                    lastName: document.getElementById('lastName').value.trim(),
+                    email: document.getElementById('email').value.trim(),
+                    phone: document.getElementById('phone').value.trim(),
+                    address: document.getElementById('address').value.trim(),
+                    status: document.getElementById('status').value,
+                    registrationDate: isEdit ? getDataById('customers', customerId).registrationDate : new Date().toISOString()
+                };
+
+                if (!formData.firstName || !formData.lastName || !formData.email) {
+                    showNotification(t('validation.required'), 'error');
+                    return;
+                }
+
+                if (!isValidEmail(formData.email)) {
+                    showNotification(t('validation.emailInvalid'), 'error');
+                    return;
+                }
+
+                if (isEdit) {
+                    updateData('customers', customerId, formData);
+                } else {
+                    createData('customers', formData);
+                }
+
+                showNotification(t('crud.saveSuccess'), 'success');
+                setTimeout(() => {
+                    window.location.href = 'customers.html';
+                }, 1000);
+            });
+        });
+    </script>
+</body>
+</html>
+

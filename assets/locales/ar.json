@@ -1,0 +1,166 @@
+{
+  "app": {
+    "name": "BlindBuy"
+  },
+  "auth": {
+    "title": "تسجيل الدخول - BlindBuy",
+    "welcome": "مرحباً",
+    "subtitle": "سجل الدخول إلى حسابك",
+    "email": "البريد الإلكتروني",
+    "emailPlaceholder": "admin@app.com",
+    "password": "كلمة المرور",
+    "passwordPlaceholder": "••••••••",
+    "login": "تسجيل الدخول",
+    "demoAccounts": "حسابات تجريبية:",
+    "invalidCredentials": "البريد الإلكتروني أو كلمة المرور غير صحيحة",
+    "loginError": "خطأ في تسجيل الدخول",
+    "loginSuccess": "تم تسجيل الدخول بنجاح!",
+    "logoutConfirm": "هل أنت متأكد من تسجيل الخروج؟",
+    "logoutTitle": "تسجيل الخروج",
+    "logoutSuccess": "تم تسجيل الخروج بنجاح",
+    "goodbye": "إلى اللقاء"
+  },
+  "nav": {
+    "dashboard": "لوحة التحكم",
+    "products": "المنتجات",
+    "orders": "الطلبات",
+    "customers": "العملاء",
+    "categories": "الفئات",
+    "reviews": "التقييمات",
+    "logout": "تسجيل الخروج"
+  },
+  "dashboard": {
+    "title": "لوحة التحكم",
+    "refresh": "تحديث"
+  },
+  "kpi": {
+    "totalSales": "إجمالي المبيعات",
+    "totalOrders": "إجمالي الطلبات",
+    "totalCustomers": "إجمالي العملاء",
+    "totalProducts": "المنتجات في المخزون",
+    "monthlyRevenue": "الإيرادات الشهرية",
+    "avgRating": "متوسط التقييم"
+  },
+  "chart": {
+    "categories": "التوزيع حسب الفئات",
+    "orderStatus": "حالة الطلبات",
+    "monthlySales": "المبيعات الشهرية",
+    "ordersEvolution": "تطور الطلبات",
+    "revenueEvolution": "تطور الإيرادات"
+  },
+  "filter": {
+    "all": "الكل",
+    "today": "اليوم",
+    "week": "هذا الأسبوع",
+    "month": "هذا الشهر",
+    "year": "هذه السنة",
+    "allCategories": "جميع الفئات"
+  },
+  "status": {
+    "active": "نشط",
+    "inactive": "غير نشط",
+    "pending": "قيد الانتظار",
+    "processing": "قيد المعالجة",
+    "completed": "مكتمل",
+    "cancelled": "ملغى",
+    "approved": "موافق عليه",
+    "rejected": "مرفوض"
+  },
+  "notification": {
+    "success": "نجاح",
+    "error": "خطأ",
+    "warning": "تحذير",
+    "info": "معلومات"
+  },
+  "crud": {
+    "list": "القائمة",
+    "create": "إنشاء",
+    "edit": "تعديل",
+    "delete": "حذف",
+    "view": "عرض",
+    "details": "التفاصيل",
+    "save": "حفظ",
+    "cancel": "إلغاء",
+    "search": "بحث",
+    "export": "تصدير",
+    "exportCSV": "تصدير CSV",
+    "exportPDF": "تصدير PDF",
+    "actions": "الإجراءات",
+    "noData": "لا توجد بيانات متاحة",
+    "itemsPerPage": "عناصر في الصفحة",
+    "showing": "عرض",
+    "to": "إلى",
+    "of": "من",
+    "results": "نتائج",
+    "deleteConfirm": "هل أنت متأكد من حذف هذا العنصر؟",
+    "deleteSuccess": "تم حذف العنصر بنجاح",
+    "saveSuccess": "تم حفظ العنصر بنجاح",
+    "error": "حدث خطأ"
+  },
+  "products": {
+    "title": "المنتجات",
+    "name": "الاسم",
+    "description": "الوصف",
+    "price": "السعر",
+    "category": "الفئة",
+    "stock": "المخزون",
+    "image": "الصورة",
+    "status": "الحالة",
+    "active": "نشط",
+    "inactive": "غير نشط"
+  },
+  "orders": {
+    "title": "الطلبات",
+    "orderNumber": "رقم الطلب",
+    "date": "التاريخ",
+    "customer": "العميل",
+    "status": "الحالة",
+    "total": "الإجمالي",
+    "pending": "قيد الانتظار",
+    "processing": "قيد المعالجة",
+    "completed": "مكتمل",
+    "cancelled": "ملغى"
+  },
+  "customers": {
+    "title": "العملاء",
+    "firstName": "الاسم الأول",
+    "lastName": "اسم العائلة",
+    "email": "البريد الإلكتروني",
+    "phone": "الهاتف",
+    "address": "العنوان",
+    "registrationDate": "تاريخ التسجيل",
+    "status": "الحالة"
+  },
+  "categories": {
+    "title": "الفئات",
+    "name": "الاسم",
+    "description": "الوصف",
+    "image": "الصورة",
+    "status": "الحالة"
+  },
+  "reviews": {
+    "title": "التقييمات",
+    "product": "المنتج",
+    "customer": "العميل",
+    "rating": "التقييم",
+    "comment": "التعليق",
+    "date": "التاريخ",
+    "status": "الحالة",
+    "approved": "موافق عليه",
+    "pending": "قيد الانتظار",
+    "rejected": "مرفوض"
+  },
+  "validation": {
+    "required": "هذا الحقل مطلوب",
+    "emailRequired": "البريد الإلكتروني مطلوب",
+    "emailInvalid": "البريد الإلكتروني غير صحيح",
+    "passwordRequired": "كلمة المرور مطلوبة",
+    "passwordMinLength": "كلمة المرور يجب أن تحتوي على 6 أحرف على الأقل",
+    "nameRequired": "الاسم مطلوب",
+    "priceRequired": "السعر مطلوب",
+    "priceInvalid": "السعر يجب أن يكون رقماً صحيحاً",
+    "stockRequired": "المخزون مطلوب",
+    "stockInvalid": "المخزون يجب أن يكون رقماً صحيحاً"
+  }
+}
+
